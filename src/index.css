@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.loader {
+  --_g: no-repeat radial-gradient(farthest-side, #000 90%, #0000);
+  background:
+    var(--_g) left,
+    var(--_g) right;
+  background-size: 25% 100%;
+  display: grid;
+}
+
+.loader::before,
+.loader::after {
+  content: "";
+  height: 15px;
+  aspect-ratio: 1;
+  grid-area: 1/1;
+  margin: auto;
+  border-radius: 50%;
+  background: #fe8210;
+  transform-origin: -100% 50%;
+  animation: spinDots 1s infinite ease-in-out;
+  opacity: 0.9;
+}
+
+.loader::after {
+  transform-origin: 200% 50%;
+  --s: -1;
+  animation-delay: -0.5s;
+}
+
+@keyframes spinDots {
+  0% {
+    transform: rotate(calc(var(--s, 1) * 0turn));
+    opacity: 0.4;
+    scale: 0.8;
+  }
+  58% {
+    transform: rotate(calc(var(--s, 1) * 1turn));
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    transform: rotate(calc(var(--s, 1) * 1turn));
+    opacity: 0.4;
+    scale: 0.8;
+  }
+}
+
+
+.prose ul {
+  list-style-type: disc !important;
+  padding-left: 1.5rem !important;
+}
+
+.prose ol {
+  list-style-type: decimal !important;
+  padding-left: 1.5rem !important;
+}
+
+.prose li {
+  margin: 0.25rem 0 !important;
+}
+
